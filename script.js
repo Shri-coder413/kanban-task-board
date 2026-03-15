@@ -18,11 +18,16 @@ function createTasks(title, description, column) {
   const p = document.createElement("p");
   p.textContent = description;
 
-  const button = document.createElement("button");
-  button.id = "delete-btn";
-  button.textContent = "Delete";
+  const delButton = document.createElement("button");
+  delButton.id = "delete-btn";
+  delButton.textContent = "Delete";
 
-  taskDiv.append(h2, p, button);
+  delButton.addEventListener("click", function () {
+    taskDiv.remove();
+    updateTaskCounter();
+  });
+
+  taskDiv.append(h2, p, delButton);
   column.appendChild(taskDiv);
 
   taskDiv.addEventListener("drag", function () {
@@ -98,7 +103,7 @@ function addDragEventsOnColumn(column) {
     this.appendChild(dragElement);
     this.classList.remove("hover-over");
 
-    updateTaskCounter()
+    updateTaskCounter();
   });
 }
 

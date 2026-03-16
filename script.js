@@ -128,6 +128,7 @@ addTaskBtn.addEventListener("click", function (e) {
   const taskTitle = document.querySelector("#task-title").value;
   const taskDesc = document.querySelector("#task-description").value;
 
+  if (!taskTitle && !taskDesc) return;
   createTasks(taskTitle, taskDesc, todo);
   updateTaskCounter();
   addTaskModal.classList.remove("active");

@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: Helvetica, Arial, sans-serif;
 }
 
 html,
@@ -25,6 +25,14 @@ body {
   --primary-clr: #f8fafc;
   --secondary-text: #cbd5f5;
 
+  --todo-bg: #482d21;
+  --progress-bg: #172842;
+  --done-bg: #1a2e2a;
+
+  --todo-accent: #f6975c;
+  --progress-accent: #3b82f6;
+  --done-accent: #10b981;
+
   /* Accent */
   --accent: #6366f1;
   --accent-hover: #4f46e5;
@@ -33,7 +41,7 @@ body {
   --delete-clr: #ef4444;
 
   /* Shadows */
-  --shadow: 0 8px 20px rgba(0,0,0,0.25);
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 
   /*! padding variables */
   --nav-padding: 16px 32px;
@@ -56,6 +64,8 @@ main {
   height: 100dvh;
   display: flex;
   flex-direction: column;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 header {
   position: sticky;
@@ -67,7 +77,7 @@ header {
   justify-content: space-between;
   padding: var(--nav-padding);
   background-color: var(--bg-color);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 button {
@@ -87,11 +97,11 @@ nav {
   padding: var(--nav-padding);
 }
 nav button.new-task-btn {
-  color: white;
+  color: var(--primary-clr);
   background-color: var(--accent);
   border-radius: var(--border-radius-l);
   font-weight: 500;
-  transition: all .2s ease;
+  transition: all 0.2s ease;
 }
 
 nav button.new-task-btn:hover {
@@ -99,43 +109,90 @@ nav button.new-task-btn:hover {
   transform: translateY(-1px);
 }
 
+.nav-left p {
+  letter-spacing: 1px;
+}
+
 section {
   flex: 1;
   padding: var(--section-padding);
   display: flex;
-  gap: var(--padding-xxl);
+  gap: var(--padding-l);
   justify-content: space-between;
 }
 section .task-column {
   flex: 1;
-  background-color: var(--bg-btn-clr);
   display: flex;
   flex-direction: column;
   gap: var(--padding-m);
-  padding: var(--padding-l);
-  border-radius: var(--border-radius-l);
   box-shadow: var(--shadow);
+  border-radius: var(--border-radius-l);
   max-height: 75vh;
   overflow-y: auto;
+  position: relative;
 }
+section .task-column {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+#todo {
+  background: var(--todo-bg);
+  border-top: 4px solid var(--todo-accent);
+}
+#todo .heading {
+  color: var(--todo-accent);
+}
+#progress {
+  background: var(--progress-bg);
+  border-top: 4px solid var(--progress-accent);
+}
+#progress .heading {
+  color: var(--progress-accent);
+}
+#done {
+  background: var(--done-bg);
+  border-top: 4px solid var(--done-accent);
+}
+#done .heading {
+  color: var(--done-accent);
+}
+
 section .task-column .heading {
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
   font-weight: 600;
+  padding: var(--padding-m) var(--padding-xl);
+  background-color: rgba(0, 0, 0, 0.537);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 section .task-column.hover-over {
   border: 2px dashed var(--accent);
-  background: rgba(99,102,241,0.1);
+  background: rgba(99, 102, 241, 0.1);
 }
 section .task-column .task {
   cursor: grab;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--padding-sm);
   background-color: var(--bg-task-clr);
   border-radius: var(--border-radius-m);
-  padding: 14px;
+  padding: var(--padding-m);
+  margin: 0 var(--padding-m);
   box-shadow: var(--shadow);
-  transition: all .2s ease;
+  transition: all 0.2s ease;
+  border-left: 10px solid rgba(255, 255, 255, 0.08);
+}
+
+.task-column::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-column::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-m);
 }
 
 section .task-column .task:hover {
@@ -144,16 +201,20 @@ section .task-column .task:hover {
 section .task-column .task #delete-btn {
   align-self: flex-end;
   background: none;
-  color: #94a3b8;
   font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-clr);
+  border-radius: var(--border-radius-s);
+  background-color: var(--delete-clr);
 }
 
 section .task-column .task #delete-btn:hover {
-  color: var(--delete-clr);
+  background: rgb(255, 0, 0);
 }
 
 .modal {
   inset: 0;
+  z-index: 10;
   position: fixed;
   display: none;
   align-items: center;
@@ -163,13 +224,18 @@ section .task-column .task #delete-btn:hover {
 .modal .bg {
   inset: 0;
   position: absolute;
-  background-color: rgba(0, 0, 0, 0.543);
-  backdrop-filter: blur(80px);
+  background-color: rgba(0, 0, 0, 0.725);
+  backdrop-filter: blur(100px);
 }
 .modal .center {
-  border-radius: var(--border-radius-l);
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  gap: var(--padding-m);
+  padding: var(--padding-xxl);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-s);
   background-color: var(--bg-btn-clr);
-  box-shadow: var(--shadow);
 }
 .modal.active {
   display: flex;
@@ -211,4 +277,11 @@ section .task-column .task #delete-btn:hover {
 }
 .center button.add-task-btn:active {
   scale: 0.98;
+}
+
+
+@media (max-width:768px) {
+  section {
+    flex-direction: column;
+  }
 }

@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Helvetica, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
 html,
@@ -10,50 +10,48 @@ body {
   width: 100%;
   height: 100%;
 }
-html {
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
-}
 body {
   background-color: var(--bg-color);
   color: var(--primary-clr);
 }
 
 :root {
-  --bg-color: #000000;
-  --bg-btn-clr: #1a1a1a;
-  --bg-task-clr: #2a2a2a;
-  --primary-clr: #f4f4f4;
-  --delete-clr: #f82b2b;
+  /* Background */
+  --bg-color: #0f172a;
+  --bg-btn-clr: #1e293b;
+  --bg-task-clr: #334155;
+
+  /* Text */
+  --primary-clr: #f8fafc;
+  --secondary-text: #cbd5f5;
+
+  /* Accent */
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+
+  /* Danger */
+  --delete-clr: #ef4444;
+
+  /* Shadows */
+  --shadow: 0 8px 20px rgba(0,0,0,0.25);
 
   /*! padding variables */
-  --nav-padding: 12px 24px;
-  --section-padding: 15px 30px;
-  --padding-sm: 5px;
-  --padding-m: 10px;
-  --padding-l: 15px;
+  --nav-padding: 16px 32px;
+  --section-padding: 20px 40px;
+
+  --padding-sm: 6px;
+  --padding-m: 12px;
+  --padding-l: 16px;
   --padding-xl: 20px;
-  --padding-xxl: 30px;
+  --padding-xxl: 28px;
 
   /*! border radius variables*/
-  --border-radius-s: 5px;
+  --border-radius-s: 6px;
   --border-radius-m: 10px;
-  --border-radius-l: 15px;
-  --border-radius-xl: 20px;
-  --border-radius-xxl: 30px;
-
-  /*!  */
+  --border-radius-l: 14px;
+  --border-radius-xl: 18px;
 }
+
 main {
   height: 100dvh;
   display: flex;
@@ -62,14 +60,16 @@ main {
 header {
   position: sticky;
   top: 0;
-  height: 100px;
+  height: 80px;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--nav-padding);
   background-color: var(--bg-color);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
 }
+
 button {
   border: none;
   outline: none;
@@ -87,9 +87,16 @@ nav {
   padding: var(--nav-padding);
 }
 nav button.new-task-btn {
-  color: var(--primary-clr);
-  background-color: var(--bg-btn-clr);
-  border-radius: var(--border-radius-xl);
+  color: white;
+  background-color: var(--accent);
+  border-radius: var(--border-radius-l);
+  font-weight: 500;
+  transition: all .2s ease;
+}
+
+nav button.new-task-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 section {
@@ -105,15 +112,15 @@ section .task-column {
   display: flex;
   flex-direction: column;
   gap: var(--padding-m);
-  padding: var(--padding-m) var(--padding-l);
+  padding: var(--padding-l);
+  border-radius: var(--border-radius-l);
+  box-shadow: var(--shadow);
+  max-height: 75vh;
+  overflow-y: auto;
 }
 section .task-column .heading {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--padding-m) var(--padding-l);
-  border-bottom: 2px solid var(--primary-clr);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-weight: 600;
 }
 section .task-column.hover-over {
   border: 2px dashed var(--primary-clr);
@@ -123,17 +130,26 @@ section .task-column .task {
   cursor: grab;
   display: flex;
   flex-direction: column;
-  gap: var(--padding-sm);
-  background-color: #2a2a2a;
+  gap: 6px;
+  background-color: var(--bg-task-clr);
   border-radius: var(--border-radius-m);
-  padding: var(--padding-m) var(--padding-l);
-  transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  transition: all .2s ease;
+}
+
+section .task-column .task:hover {
+  transform: translateY(-3px);
 }
 section .task-column .task #delete-btn {
   align-self: flex-end;
-  color: var(--primary-clr);
-  border-radius: var(--border-radius-m);
-  background-color: var(--delete-clr);
+  background: none;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+section .task-column .task #delete-btn:hover {
+  color: var(--delete-clr);
 }
 
 .modal {

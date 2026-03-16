@@ -123,8 +123,8 @@ section .task-column .heading {
   font-weight: 600;
 }
 section .task-column.hover-over {
-  border: 2px dashed var(--primary-clr);
-  scale: 1.05;
+  border: 2px dashed var(--accent);
+  background: rgba(99,102,241,0.1);
 }
 section .task-column .task {
   cursor: grab;
@@ -167,13 +167,9 @@ section .task-column .task #delete-btn:hover {
   backdrop-filter: blur(80px);
 }
 .modal .center {
-  display: grid;
-  place-items: center;
-  gap: var(--padding-m);
-  padding: var(--padding-xxl);
-  border-radius: var(--border-radius-s);
+  border-radius: var(--border-radius-l);
   background-color: var(--bg-btn-clr);
-  z-index: 10;
+  box-shadow: var(--shadow);
 }
 .modal.active {
   display: flex;
